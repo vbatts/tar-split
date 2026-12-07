@@ -50,7 +50,7 @@ type pathFileGetter struct {
 func (pfg pathFileGetter) Get(filename string) (io.ReadCloser, error) {
 	// filepath.Join cleans, but does not keep ".." from escaping the root.
 	// filepath.IsLocal is a purely lexical check (no syscalls).
-	name := strings.TrimLeft(filename, `/`+string(filepath.Separator))
+	name := strings.TrimLeft(filepath.ToSlash(filename), "/")
 	if !filepath.IsLocal(name) && name != "" {
 		return nil, &os.PathError{Op: "open", Path: filename, Err: os.ErrInvalid}
 	}
