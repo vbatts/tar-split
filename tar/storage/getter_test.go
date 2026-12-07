@@ -2,8 +2,11 @@ package storage
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -80,5 +83,64 @@ func BenchmarkPutter(b *testing.B) {
 				b.Fatal(err)
 			}
 		}
+	}
+}
+
+func TestPathFileGetterContainment(t *testing.T) {
+	parent := t.TempDir()
+	root := filepath.Join(parent, "root")
+	if err := os.MkdirAll(filepath.Join(root, "a"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "a", "b"), []byte("inside"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(parent, "secret"), []byte("outside"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fg := NewPathFileGetter(root)
+
+	for _, name := range []string{"a/b", "./a/b", "/a/b", "//a/b", "a/../a/b", "a/./b"} {
+		r, err := fg.Get(name)
+		if err != nil {
+			t.Errorf("Get(%q): unexpected error: %v", name, err)
+			continue
+		}
+		buf, err := io.ReadAll(r)
+		r.Close()
+		if err != nil || string(buf) != "inside" {
+			t.Errorf("Get(%q): got %q, %v", name, buf, err)
+		}
+	}
+
+	for _, name := range []string{"../secret", "a/../../secret", "/../secret", "..", "a/../.."} {
+		r, err := fg.Get(name)
+		if err == nil {
+			r.Close()
+			t.Errorf("Get(%q): expected error, got none", name)
+			continue
+		}
+		if !errors.Is(err, os.ErrInvalid) {
+			t.Errorf("Get(%q): expected os.ErrInvalid, got %v", name, err)
+		}
+	}
+}
+
+func BenchmarkPathFileGetter(b *testing.B) {
+	root := b.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "usr", "share", "doc"), 0o755); err != nil {
+		b.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "usr", "share", "doc", "file.txt"), []byte("x"), 0o644); err != nil {
+		b.Fatal(err)
+	}
+	fg := NewPathFileGetter(root)
+	b.ReportAllocs()
+	for i := 0; i < b.N; i++ {
+		r, err := fg.Get("usr/share/doc/file.txt")
+		if err != nil {
+			b.Fatal(err)
+		}
+		r.Close()
 	}
 }
