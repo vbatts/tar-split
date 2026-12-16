@@ -720,14 +720,14 @@
     "Read": [
       {
         "ExpectedPadding": 0,
-        "RawAfterNext": "512:4896b00c32d46046",
+        "RawAfterNext": "1049089:9628df808dcaded3",
         "Err": "archive/tar: header field too long"
       }
     ],
     "Skip": [
       {
         "ExpectedPadding": 0,
-        "RawAfterNext": "512:4896b00c32d46046",
+        "RawAfterNext": "1049089:9628df808dcaded3",
         "Err": "archive/tar: header field too long"
       }
     ]
@@ -864,13 +864,13 @@
     ]
   },
   "pax-nil-sparse-data.tar": {
-    "Reproduces": false,
+    "Reproduces": true,
     "Read": [
       {
         "Name": "\"sparse.db\"",
         "Typeflag": "0",
         "ExpectedPadding": 24,
-        "RawAfterNext": "1536:5c44f7c79e07c1f8",
+        "RawAfterNext": "2048:836246683d4b26b1",
         "PayloadRead": 1000
       },
       {
@@ -883,7 +883,7 @@
         "Name": "\"sparse.db\"",
         "Typeflag": "0",
         "ExpectedPadding": 24,
-        "RawAfterNext": "1536:5c44f7c79e07c1f8"
+        "RawAfterNext": "2048:836246683d4b26b1"
       },
       {
         "ExpectedPadding": 0,
@@ -898,7 +898,7 @@
         "Name": "\"sparse.db\"",
         "Typeflag": "0",
         "ExpectedPadding": 0,
-        "RawAfterNext": "1536:f64aa22db81ac153",
+        "RawAfterNext": "2048:dff8f47dd15d1df2",
         "PayloadRead": 1000
       },
       {
@@ -911,7 +911,7 @@
         "Name": "\"sparse.db\"",
         "Typeflag": "0",
         "ExpectedPadding": 0,
-        "RawAfterNext": "1536:f64aa22db81ac153"
+        "RawAfterNext": "2048:dff8f47dd15d1df2"
       },
       {
         "ExpectedPadding": 0,
@@ -1030,7 +1030,7 @@
         "Name": "\"pax-sparse\"",
         "Typeflag": "0",
         "ExpectedPadding": 0,
-        "RawAfterNext": "1536:23561cd0bf29249e",
+        "RawAfterNext": "2048:7c1eb77a926621ed",
         "PayloadRead": 1048576
       },
       {
@@ -1043,7 +1043,7 @@
         "Name": "\"pax-sparse\"",
         "Typeflag": "0",
         "ExpectedPadding": 0,
-        "RawAfterNext": "1536:23561cd0bf29249e"
+        "RawAfterNext": "2048:7c1eb77a926621ed"
       },
       {
         "ExpectedPadding": 0,
@@ -1119,7 +1119,7 @@
         "Name": "\"sparse-posix-1.0\"",
         "Typeflag": "0",
         "ExpectedPadding": 417,
-        "RawAfterNext": "1953:5159a0de7dc91b67",
+        "RawAfterNext": "2977:3aab94848d934416",
         "PayloadRead": 200
       },
       {
@@ -1157,7 +1157,7 @@
         "Name": "\"sparse-posix-1.0\"",
         "Typeflag": "0",
         "ExpectedPadding": 417,
-        "RawAfterNext": "2048:fa379a1ee9a116cc"
+        "RawAfterNext": "3072:49835f5735f198d6"
       },
       {
         "Name": "\"end\"",
