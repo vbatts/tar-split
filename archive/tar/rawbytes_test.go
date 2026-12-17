@@ -11,9 +11,11 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
+	"testing/iotest"
 
 	"github.com/vbatts/tar-split/archive/tar"
 )
@@ -54,11 +56,11 @@ type archiveTrace struct {
 	Skip       []traceEntry
 }
 
-// traceArchive walks data the way containers/storage and estargz do. With
-// readPayload, it also reports whether RawBytes() plus the payload bytes
-// reproduce the input.
-func traceArchive(data []byte, readPayload bool) ([]traceEntry, bool) {
-	tr := tar.NewReader(bytes.NewReader(data))
+// traceArchive walks r, which yields data, the way containers/storage and
+// estargz do. With readPayload, it also reports whether RawBytes() plus the
+// payload bytes reproduce the input.
+func traceArchive(data []byte, r io.Reader, readPayload bool) ([]traceEntry, bool) {
+	tr := tar.NewReader(r)
 	tr.RawAccounting = true
 	var out []traceEntry
 	var rebuilt bytes.Buffer
@@ -131,9 +133,28 @@ func TestRawBytesGolden(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		read, reproduces := traceArchive(data, true)
-		skip, _ := traceArchive(data, false)
+		read, reproduces := traceArchive(data, bytes.NewReader(data), true)
+		skip, _ := traceArchive(data, bytes.NewReader(data), false)
 		got[base] = archiveTrace{Reproduces: reproduces, Read: read, Skip: skip}
+
+		// The accounting reader tracks block boundaries itself, so short
+		// reads from the source must not change what it reports.
+		for _, sr := range []struct {
+			name string
+			wrap func(io.Reader) io.Reader
+		}{
+			{"half-reader", iotest.HalfReader},
+			{"one-byte-reader", iotest.OneByteReader},
+		} {
+			t.Run(base+"/"+sr.name, func(t *testing.T) {
+				read, reproduces := traceArchive(data, sr.wrap(bytes.NewReader(data)), true)
+				skip, _ := traceArchive(data, sr.wrap(bytes.NewReader(data)), false)
+				trace := archiveTrace{Reproduces: reproduces, Read: read, Skip: skip}
+				if !reflect.DeepEqual(got[base], trace) {
+					t.Fatal("short reads produced a different trace")
+				}
+			})
+		}
 	}
 
 	const golden = "testdata/rawbytes.golden.json"

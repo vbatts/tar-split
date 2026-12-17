@@ -69,6 +69,9 @@ func NewWriter(w io.Writer) *Writer {
 	return tar.NewWriter(w)
 }
 
+// FileInfoNames is an alias of [tar.FileInfoNames].
+type FileInfoNames = tar.FileInfoNames
+
 // FileInfoHeader creates a partially-populated Header from fi.
 // See [tar.FileInfoHeader].
 func FileInfoHeader(fi fs.FileInfo, link string) (*Header, error) {

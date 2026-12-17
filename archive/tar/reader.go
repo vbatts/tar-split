@@ -11,13 +11,16 @@ import (
 const blockSize = 512
 
 // Reader provides sequential access to the contents of a tar archive.
-// Reader.Next advances to the next file in the archive (including the first),
-// and then Reader can be treated as an io.Reader to access the file's data.
+// It wraps [tar.Reader] and provides the same semantics for reading entries.
 //
-// Reader wraps archive/tar.Reader. In addition, when RawAccounting is
-// enabled, it keeps every byte of the archive that Next consumes (padding,
-// headers and extended headers), for retrieval with RawBytes. Together with
-// the payload bytes returned by Read, these reproduce the original stream.
+// When [Reader.RawAccounting] is enabled, Reader also records the raw bytes
+// of the archive consumed by [Reader.Next] (padding, headers, and extended
+// headers), for retrieval with [Reader.RawBytes]. For non-sparse files,
+// these bytes, together with the payload bytes returned by [Reader.Read],
+// can be used to reproduce the original stream.
+//
+// For sparse files, [Reader.Read] returns the logical file contents,
+// including zero-filled holes, rather than the original archive bytes.
 type Reader struct {
 	// RawAccounting enables the access needed to reassemble the tar from raw
 	// bytes. It may be set at any time; bytes are only kept while it is true.
@@ -25,7 +28,6 @@ type Reader struct {
 
 	tr  *tar.Reader
 	src accountingReader
-	err error // sticky error from Next
 	pad int64 // see ExpectedPadding
 }
 
@@ -50,17 +52,16 @@ func NewReader(r io.Reader) *Reader {
 // With RawAccounting, the bytes from the previous RawBytes call are discarded
 // and replaced by the bytes Next consumes.
 func (tr *Reader) Next() (*Header, error) {
-	if tr.err != nil {
-		return nil, tr.err
-	}
+	// archive/tar keeps its own sticky error, and some errors (such as
+	// ErrInsecurePath) are returned alongside a valid header without being
+	// sticky, so the error is passed through rather than remembered here.
 	tr.src.raw.Reset()
 	tr.src.haveHdr = false
 	tr.src.inNext = true
 	hdr, err := tr.tr.Next()
 	tr.src.inNext = false
-	tr.err = err
 	tr.pad = 0
-	if err == nil {
+	if hdr != nil {
 		tr.pad = tr.expectedPadding(hdr)
 	}
 	return hdr, err
@@ -72,13 +73,18 @@ func (tr *Reader) Read(b []byte) (int, error) {
 	return tr.tr.Read(b)
 }
 
-// RawBytes accesses the raw bytes of the archive, apart from the file payload itself.
-// This includes the header and padding.
+// RawBytes returns the raw bytes of the archive consumed by [Reader.Next],
+// including headers, extended headers, and padding.
 //
-// This call resets the current rawbytes buffer. The returned slice is only
-// valid until the next call to Next or RawBytes.
+// For sparse files, [Reader.Read] returns the logical file contents,
+// including zero-filled holes, rather than the original archive bytes.
+// Combining RawBytes and Read therefore does not necessarily reproduce
+// the original archive.
 //
-// Only when RawAccounting is enabled, otherwise this returns nil
+// This call resets the raw bytes buffer. The returned slice is only
+// valid until the next call to [Reader.Next] or RawBytes.
+//
+// RawBytes returns nil unless [Reader.RawAccounting] is enabled.
 func (tr *Reader) RawBytes() []byte {
 	if !tr.RawAccounting {
 		return nil
