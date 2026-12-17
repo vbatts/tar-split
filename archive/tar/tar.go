@@ -17,16 +17,16 @@ import (
 	"io/fs"
 )
 
-// Header is an alias of archive/tar.Header.
+// Header is an alias of [tar.Header].
 type Header = tar.Header
 
-// Format is an alias of archive/tar.Format.
+// Format is an alias of [tar.Format].
 type Format = tar.Format
 
-// Writer is an alias of archive/tar.Writer.
+// Writer is an alias of [tar.Writer].
 type Writer = tar.Writer
 
-// Type flags for Header.Typeflag. See archive/tar.
+// Type flags for [tar.Header.Typeflag]. See [archive/tar].
 const (
 	TypeReg  = tar.TypeReg
 	TypeRegA = tar.TypeRegA //nolint:staticcheck // Deprecated, kept for compatibility.
@@ -46,7 +46,7 @@ const (
 	TypeGNULongLink   = tar.TypeGNULongLink
 )
 
-// Formats for Header.Format. See archive/tar.
+// Formats for Header.Format. See [archive/tar].
 const (
 	FormatUnknown = tar.FormatUnknown
 	FormatUSTAR   = tar.FormatUSTAR
@@ -54,12 +54,14 @@ const (
 	FormatGNU     = tar.FormatGNU
 )
 
-// Errors returned by Reader and Writer; these are the archive/tar values.
+// Errors returned by [Reader] and [Writer].
+// These are the same error values as in [archive/tar].
 var (
 	ErrHeader          = tar.ErrHeader
 	ErrWriteTooLong    = tar.ErrWriteTooLong
 	ErrFieldTooLong    = tar.ErrFieldTooLong
 	ErrWriteAfterClose = tar.ErrWriteAfterClose
+	ErrInsecurePath    = tar.ErrInsecurePath
 )
 
 // NewWriter creates a new Writer writing to w. See archive/tar.NewWriter.
@@ -68,7 +70,7 @@ func NewWriter(w io.Writer) *Writer {
 }
 
 // FileInfoHeader creates a partially-populated Header from fi.
-// See archive/tar.FileInfoHeader.
+// See [tar.FileInfoHeader].
 func FileInfoHeader(fi fs.FileInfo, link string) (*Header, error) {
 	return tar.FileInfoHeader(fi, link)
 }
