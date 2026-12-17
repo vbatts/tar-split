@@ -56,7 +56,6 @@ func (tr *Reader) Next() (*Header, error) {
 	// ErrInsecurePath) are returned alongside a valid header without being
 	// sticky, so the error is passed through rather than remembered here.
 	tr.src.raw.Reset()
-	tr.src.haveHdr = false
 	tr.src.inNext = true
 	hdr, err := tr.tr.Next()
 	tr.src.inNext = false
@@ -98,51 +97,44 @@ func (tr *Reader) ExpectedPadding() int64 {
 	return tr.pad
 }
 
-// expectedPadding computes the padding that follows the data section of the
-// entry hdr, which Next has just returned.
+// expectedPadding computes the padding and records the position of
+// the next header.
 func (tr *Reader) expectedPadding(hdr *Header) int64 {
+	a := &tr.src
 	switch hdr.Typeflag {
 	case TypeXGlobalHeader:
-		// Next has consumed the global header's records; only their padding
-		// remains.
-		return padding(tr.src.pos)
+		// The records have already been consumed by Next.
+		pad := padding(a.pos)
+		a.nextHeader = a.pos + pad
+		return pad
 	case TypeLink, TypeSymlink, TypeChar, TypeBlock, TypeDir, TypeFifo:
-		return 0 // header-only types have no data section
+		a.nextHeader = a.pos
+		return 0
 	}
-	if !isSparse(hdr) {
-		return padding(hdr.Size)
+
+	// The raw size (or PAX override) is the stored size,
+	// not the logical size.
+	size := a.headerSize
+	if s := hdr.PAXRecords["size"]; s != "" {
+		// archive/tar has already validated this value.
+		size, _ = strconv.ParseInt(s, 10, 64)
 	}
-	// For sparse files, hdr.Size is the logical size; the padding depends on
-	// the size of the data stored in the archive, which is what the raw
-	// header records.
-	if s, ok := hdr.PAXRecords["size"]; ok {
-		if n, err := strconv.ParseInt(s, 10, 64); err == nil {
-			return padding(n)
-		}
+
+	start := a.headerEnd
+	if hdr.Typeflag == TypeGNUSparse {
+		// Old GNU sparse extension blocks are not included
+		// in the stored size.
+		start = a.pos
 	}
-	if tr.src.haveHdr {
-		if n, ok := parseSize(tr.src.hdr[124:136]); ok {
-			return padding(n)
-		}
-	}
-	return padding(hdr.Size)
+
+	// For PAX 1.0, the sparse map is included in the stored size.
+	pad := padding(size)
+	a.nextHeader = start + size + pad
+	return pad
 }
 
 func padding(n int64) int64 {
 	return -n & (blockSize - 1)
-}
-
-// isSparse reports whether hdr describes a GNU sparse file in any format.
-func isSparse(hdr *Header) bool {
-	if hdr.Typeflag == TypeGNUSparse {
-		return true
-	}
-	for k := range hdr.PAXRecords {
-		if strings.HasPrefix(k, "GNU.sparse.") {
-			return true
-		}
-	}
-	return false
 }
 
 // parseSize parses a numeric header field, in octal or GNU base-256.
@@ -160,7 +152,7 @@ func parseSize(b []byte) (int64, bool) {
 		}
 		return n, true
 	}
-	s := strings.Trim(string(b), " \x00")
+	s, _, _ := strings.Cut(strings.Trim(string(b), " \x00"), "\x00")
 	if s == "" {
 		return 0, true
 	}
@@ -179,9 +171,10 @@ type accountingReader struct {
 	pos    int64
 	raw    bytes.Buffer
 
-	blk     [blockSize]byte // block being assembled at the current position
-	hdr     [blockSize]byte // last valid header block seen during Next
-	haveHdr bool
+	blk        [blockSize]byte
+	nextHeader int64 // offset of next header, or -1 while reading the entry
+	headerEnd  int64 // offset immediately after the entry header
+	headerSize int64 // stored size from the entry header
 }
 
 func (a *accountingReader) Read(p []byte) (int, error) {
@@ -196,34 +189,44 @@ func (a *accountingReader) Read(p []byte) (int, error) {
 	return n, err
 }
 
-// trackBlocks assembles block-aligned blocks from b, which starts at a.pos.
+// trackBlocks captures only blocks at known header positions.
 func (a *accountingReader) trackBlocks(b []byte) {
 	pos := a.pos
-	for len(b) > 0 {
-		off := int(pos % blockSize)
-		c := copy(a.blk[off:], b)
-		b = b[c:]
-		pos += int64(c)
-		if off+c == blockSize && validChecksum(&a.blk) {
-			a.hdr = a.blk
-			a.haveHdr = true
+	for len(b) > 0 && a.nextHeader >= 0 {
+		if pos < a.nextHeader {
+			n := min(int64(len(b)), a.nextHeader-pos)
+			b = b[n:]
+			pos += n
+			continue
 		}
-	}
-}
 
-// validChecksum reports whether blk is a tar header with a correct checksum.
-func validChecksum(blk *[blockSize]byte) bool {
-	want, ok := parseSize(blk[148:156])
-	if !ok || blk[148] == 0 {
-		return false
-	}
-	var unsigned, signed int64
-	for i, c := range blk {
-		if i >= 148 && i < 156 {
-			c = ' '
+		offset := pos - a.nextHeader
+		if offset >= blockSize {
+			a.nextHeader = -1
+			return
 		}
-		unsigned += int64(c)
-		signed += int64(int8(c))
+		off := int(offset)
+		n := copy(a.blk[off:], b)
+		b = b[n:]
+		pos += int64(n)
+		if off+n != blockSize {
+			continue
+		}
+
+		size, ok := parseSize(a.blk[124:136])
+		if !ok || size < 0 {
+			a.nextHeader = -1
+			return // archive/tar reports malformed headers
+		}
+
+		switch a.blk[156] {
+		case TypeXHeader, TypeGNULongName, TypeGNULongLink:
+			// These metadata entries are consumed internally by Next.
+			a.nextHeader = pos + size + padding(size)
+		default:
+			a.headerSize = size
+			a.headerEnd = pos
+			a.nextHeader = -1
+		}
 	}
-	return want == unsigned || want == signed
 }
