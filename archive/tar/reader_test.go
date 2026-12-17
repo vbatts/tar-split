@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"reflect"
 	"testing"
 
 	"github.com/vbatts/tar-split/archive/tar"
@@ -97,5 +98,58 @@ func TestInsecurePathNotSticky(t *testing.T) {
 	}
 	if hdr.Name != "good" {
 		t.Fatalf("second Next: got %q, want good", hdr.Name)
+	}
+}
+
+// seekCounter is an io.ReadSeeker that counts the seeks that move it.
+type seekCounter struct {
+	*bytes.Reader
+	seeks int
+}
+
+func (s *seekCounter) Seek(offset int64, whence int) (int64, error) {
+	if offset != 0 {
+		s.seeks++
+	}
+	return s.Reader.Seek(offset, whence)
+}
+
+// TestSeek checks that a seekable source is only seeked over while
+// RawAccounting is off, and that seeking does not change the entries or the
+// expected padding that Next reports.
+func TestSeek(t *testing.T) {
+	data, err := os.ReadFile("testdata/sparse-formats.tar")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	walk := func(r io.Reader, raw bool) []string {
+		tr := tar.NewReader(r)
+		tr.RawAccounting = raw
+		var out []string
+		for {
+			hdr, err := tr.Next()
+			if err != nil {
+				return append(out, fmt.Sprint(err, len(tr.RawBytes())))
+			}
+			out = append(out, fmt.Sprintf("%q %c %d %d", hdr.Name, hdr.Typeflag, tr.ExpectedPadding(), len(tr.RawBytes())))
+		}
+	}
+
+	for _, raw := range []bool{false, true} {
+		t.Run(fmt.Sprintf("RawAccounting=%v", raw), func(t *testing.T) {
+			want := walk(struct{ io.Reader }{bytes.NewReader(data)}, raw)
+			sc := &seekCounter{Reader: bytes.NewReader(data)}
+			got := walk(sc, raw)
+			if !reflect.DeepEqual(got, want) {
+				t.Errorf("with a seekable source:\n got %q\nwant %q", got, want)
+			}
+			if raw && sc.seeks != 0 {
+				t.Errorf("seeked %d times with RawAccounting on", sc.seeks)
+			}
+			if !raw && sc.seeks == 0 {
+				t.Error("never seeked with RawAccounting off")
+			}
+		})
 	}
 }

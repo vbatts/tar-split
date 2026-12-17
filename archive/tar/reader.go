@@ -3,6 +3,7 @@ package tar
 import (
 	"archive/tar"
 	"bytes"
+	"errors"
 	"io"
 	"strconv"
 	"strings"
@@ -36,9 +37,8 @@ func NewReader(r io.Reader) *Reader {
 	tr := &Reader{}
 	tr.src.r = r
 	tr.src.owner = tr
-	// The wrapper deliberately does not implement io.Seeker, so that
-	// archive/tar reads (rather than seeks over) skipped bytes and they can be
-	// accounted for.
+	// archive/tar seeks over skipped payload and padding through
+	// accountingReader.Seek, which only allows it while RawAccounting is off.
 	tr.tr = tar.NewReader(&tr.src)
 	return tr
 }
@@ -188,6 +188,26 @@ func (a *accountingReader) Read(p []byte) (int, error) {
 	a.pos += int64(n)
 	return n, err
 }
+
+// Seek lets archive/tar skip unread payload and padding when the source is
+// an io.Seeker and RawAccounting is off. With RawAccounting on, the skipped
+// bytes must be read so that RawBytes can return the padding, so Seek fails
+// and archive/tar falls back to reading and discarding. Only relative seeks,
+// the kind archive/tar makes, are supported.
+func (a *accountingReader) Seek(offset int64, whence int) (int64, error) {
+	s, ok := a.r.(io.Seeker)
+	if !ok || a.owner.RawAccounting || whence != io.SeekCurrent {
+		return -1, errSeekUnsupported
+	}
+	n, err := s.Seek(offset, io.SeekCurrent)
+	if err != nil {
+		return n, err
+	}
+	a.pos += offset
+	return n, nil
+}
+
+var errSeekUnsupported = errors.New("tar: seek not supported")
 
 // trackBlocks captures only blocks at known header positions.
 func (a *accountingReader) trackBlocks(b []byte) {
