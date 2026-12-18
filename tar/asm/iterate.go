@@ -2,6 +2,7 @@ package asm
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 
@@ -37,6 +38,9 @@ func IterateHeaders(unpacker storage.Unpacker, handler func(hdr *tar.Header) err
 
 			tr := tar.NewReader(bytes.NewReader(payload))
 			hdr, err := tr.Next()
+			if errors.Is(err, tar.ErrInsecurePath) {
+				err = nil // as in runInputTarStream; the handler can check names
+			}
 			if err != nil {
 				if err == io.EOF { // Probably the last entry, but let’s let the unpacker drive that.
 					break
