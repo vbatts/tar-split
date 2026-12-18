@@ -52,6 +52,12 @@ func runInputTarStream(outputRdr io.Reader, p storage.Packer, fp storage.FilePut
 
 	for {
 		hdr, err := tr.Next()
+		if errors.Is(err, tar.ErrInsecurePath) {
+			// With GODEBUG=tarinsecurepath=0, archive/tar flags unsafe
+			// names but still returns a usable header. tar-split records the
+			// archive as it is; checking names is up to whoever extracts it.
+			err = nil
+		}
 		if err != nil {
 			if err != io.EOF {
 				return err
