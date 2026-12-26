@@ -65,6 +65,12 @@ func CommandChecksize(c *cli.Context) {
 			}
 		}
 		fmt.Printf(" -- number of files: %d\n", num)
+
+		// tr stops at the end-of-archive marker, but there may be more padding
+		// after it. done is only signaled once all of the stream is read.
+		if _, err := io.Copy(io.Discard, dissam); err != nil {
+			log.Fatal(err)
+		}
 		if derr := <-done; derr != nil {
 			log.Fatal(derr)
 		}
