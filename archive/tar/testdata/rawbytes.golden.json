@@ -1,0 +1,1510 @@
+{
+  "file-and-dir.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:91b610d1221fe459",
+        "PayloadRead": 5
+      },
+      {
+        "Name": "\"dir/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1019:9e4c54c896b72fea"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:91b610d1221fe459"
+      },
+      {
+        "Name": "\"dir/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:ed98a7d8cde836f0"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "gnu-incremental.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"test2/\"",
+        "Typeflag": "D",
+        "ExpectedPadding": 498,
+        "RawAfterNext": "512:41c9e7ea874f11e3",
+        "PayloadRead": 14
+      },
+      {
+        "Name": "\"test2/foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 448,
+        "RawAfterNext": "1010:94ed8debe41e9798",
+        "PayloadRead": 64
+      },
+      {
+        "Name": "\"test2/sparse\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "960:5ef15148bd9649d4",
+        "PayloadRead": 1048576
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": ""
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"test2/\"",
+        "Typeflag": "D",
+        "ExpectedPadding": 498,
+        "RawAfterNext": "512:41c9e7ea874f11e3"
+      },
+      {
+        "Name": "\"test2/foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 448,
+        "RawAfterNext": "1024:77f4424ccb60b096"
+      },
+      {
+        "Name": "\"test2/sparse\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:33e1ebeab83fd670"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": ""
+      }
+    ]
+  },
+  "gnu-long-nul.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"0123456789\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:b74f3dcc45b2f586"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"0123456789\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:b74f3dcc45b2f586"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "gnu-multi-hdrs.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"GNU2/GNU2/long-path-name\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4608:f3e3e97854feebc6"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": ""
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"GNU2/GNU2/long-path-name\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4608:f3e3e97854feebc6"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": ""
+      }
+    ]
+  },
+  "gnu-nil-sparse-data.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 24,
+        "RawAfterNext": "512:f642d72f9b6cf137",
+        "PayloadRead": 1000
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1048:de2ca1d3d1c0862b"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 24,
+        "RawAfterNext": "512:f642d72f9b6cf137"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:db0688be9183b93a"
+      }
+    ]
+  },
+  "gnu-nil-sparse-hole.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:4ae8c306f4e770b9",
+        "PayloadRead": 1000
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:4ae8c306f4e770b9"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "gnu-not-utf8.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"hi\\x80\\x81\\x82\\x83bye\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:fc023f85fb2a43b7"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"hi\\x80\\x81\\x82\\x83bye\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:fc023f85fb2a43b7"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "gnu-sparse-big.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"gnu-sparse\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:3eda2c3536ca55ca",
+        "PayloadRead": 1048576
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4096:a1936699faa0995f"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"gnu-sparse\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:3eda2c3536ca55ca"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4096:a1936699faa0995f"
+      }
+    ]
+  },
+  "gnu-utf8.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:b23ad92ba567d9d1"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹☺☻☹\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:b23ad92ba567d9d1"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "gnu.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:a6cd99a836b1ec48",
+        "PayloadRead": 5
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1019:c8b40748507f05b9",
+        "PayloadRead": 11
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1525:1256606d1601adf8"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:a6cd99a836b1ec48"
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1024:884128faed1366c7"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:47fc6e6636d17be6"
+      }
+    ]
+  },
+  "hardlink.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"file.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 497,
+        "RawAfterNext": "512:258aef7f649edf53",
+        "PayloadRead": 15
+      },
+      {
+        "Name": "\"hard.txt\"",
+        "Typeflag": "1",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1009:1bec2b460fa9465b"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"file.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 497,
+        "RawAfterNext": "512:258aef7f649edf53"
+      },
+      {
+        "Name": "\"hard.txt\"",
+        "Typeflag": "1",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:f52bacbb4dc3150d"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "hdr-only.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"dir/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:0d9776e100751978"
+      },
+      {
+        "Name": "\"fifo\"",
+        "Typeflag": "6",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:a89be1e185744cca"
+      },
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 466,
+        "RawAfterNext": "512:51f3c837d3cdba1a",
+        "PayloadRead": 46
+      },
+      {
+        "Name": "\"hardlink\"",
+        "Typeflag": "1",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "978:d44ebb4112483a13"
+      },
+      {
+        "Name": "\"null\"",
+        "Typeflag": "3",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:337502cae0a472f8"
+      },
+      {
+        "Name": "\"sda\"",
+        "Typeflag": "4",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:f90e3ea170ea2e1d"
+      },
+      {
+        "Name": "\"symlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:7fb8121040ffb464"
+      },
+      {
+        "Name": "\"badlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:4352b0ebabbc361f"
+      },
+      {
+        "Name": "\"dir/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:42de464ea5902887"
+      },
+      {
+        "Name": "\"fifo\"",
+        "Typeflag": "6",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:5b87f663adc8d877"
+      },
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 466,
+        "RawAfterNext": "512:51f3c837d3cdba1a",
+        "PayloadRead": 46
+      },
+      {
+        "Name": "\"hardlink\"",
+        "Typeflag": "1",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "978:3200bb5b831b5310"
+      },
+      {
+        "Name": "\"null\"",
+        "Typeflag": "3",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:cff3206869ed540b"
+      },
+      {
+        "Name": "\"sda\"",
+        "Typeflag": "4",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:9cab5c7356f0a835"
+      },
+      {
+        "Name": "\"symlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:fd19911ce4b743a6"
+      },
+      {
+        "Name": "\"badlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:8df03bb5b0be85db"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"dir/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:0d9776e100751978"
+      },
+      {
+        "Name": "\"fifo\"",
+        "Typeflag": "6",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:a89be1e185744cca"
+      },
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 466,
+        "RawAfterNext": "512:51f3c837d3cdba1a"
+      },
+      {
+        "Name": "\"hardlink\"",
+        "Typeflag": "1",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:3e519af692398a4d"
+      },
+      {
+        "Name": "\"null\"",
+        "Typeflag": "3",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:337502cae0a472f8"
+      },
+      {
+        "Name": "\"sda\"",
+        "Typeflag": "4",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:f90e3ea170ea2e1d"
+      },
+      {
+        "Name": "\"symlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:7fb8121040ffb464"
+      },
+      {
+        "Name": "\"badlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:4352b0ebabbc361f"
+      },
+      {
+        "Name": "\"dir/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:42de464ea5902887"
+      },
+      {
+        "Name": "\"fifo\"",
+        "Typeflag": "6",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:5b87f663adc8d877"
+      },
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 466,
+        "RawAfterNext": "512:51f3c837d3cdba1a"
+      },
+      {
+        "Name": "\"hardlink\"",
+        "Typeflag": "1",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:cd52b00bd88b1ef6"
+      },
+      {
+        "Name": "\"null\"",
+        "Typeflag": "3",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:cff3206869ed540b"
+      },
+      {
+        "Name": "\"sda\"",
+        "Typeflag": "4",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:9cab5c7356f0a835"
+      },
+      {
+        "Name": "\"symlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:fd19911ce4b743a6"
+      },
+      {
+        "Name": "\"badlink\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:8df03bb5b0be85db"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "invalid-go17.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:ca112431758db452"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:ca112431758db452"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "issue10968.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:a302db10909ff282",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:a302db10909ff282",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "issue11169.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "602:9c80a95a15edc3ee",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "602:9c80a95a15edc3ee",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "issue12435.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:de7e983cc020b72b",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:de7e983cc020b72b",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "neg-size.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:831bd782db9d2b55",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:831bd782db9d2b55",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "nil-uid.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"P1050238.JPG.log\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 498,
+        "RawAfterNext": "512:0493e59000cd6823",
+        "PayloadRead": 14
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "498:43fead2f4cfc98f6"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"P1050238.JPG.log\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 498,
+        "RawAfterNext": "512:0493e59000cd6823"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:cf8b09ffb6b7fac1"
+      }
+    ]
+  },
+  "pax-bad-hdr-file.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "545:eb7fd2800e04f4f2",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "545:eb7fd2800e04f4f2",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "pax-bad-hdr-large.tar.bz2": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1049089:9628df808dcaded3",
+        "Err": "archive/tar: header field too long"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1049089:9628df808dcaded3",
+        "Err": "archive/tar: header field too long"
+      }
+    ]
+  },
+  "pax-bad-mtime-file.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:b07ce95bb5948d82",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:b07ce95bb5948d82",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "pax-global-records.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"global1\"",
+        "Typeflag": "g",
+        "ExpectedPadding": 474,
+        "RawAfterNext": "550:c1e2a5f16d15b5cf"
+      },
+      {
+        "Name": "\"file1\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "986:6519fda793e5bbc9"
+      },
+      {
+        "Name": "\"file2\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:8ba8b5abce34122b"
+      },
+      {
+        "Name": "\"GlobalHead.0.0\"",
+        "Typeflag": "g",
+        "ExpectedPadding": 504,
+        "RawAfterNext": "520:e3e99b9d38ff360d"
+      },
+      {
+        "Name": "\"file3\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1016:da7b188bad515377"
+      },
+      {
+        "Name": "\"file4\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:cafd5533301a7de6"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"global1\"",
+        "Typeflag": "g",
+        "ExpectedPadding": 474,
+        "RawAfterNext": "550:c1e2a5f16d15b5cf"
+      },
+      {
+        "Name": "\"file1\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "986:6519fda793e5bbc9"
+      },
+      {
+        "Name": "\"file2\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:8ba8b5abce34122b"
+      },
+      {
+        "Name": "\"GlobalHead.0.0\"",
+        "Typeflag": "g",
+        "ExpectedPadding": 504,
+        "RawAfterNext": "520:e3e99b9d38ff360d"
+      },
+      {
+        "Name": "\"file3\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1016:da7b188bad515377"
+      },
+      {
+        "Name": "\"file4\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:cafd5533301a7de6"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "pax-multi-hdrs.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"bar\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4608:7445b1987611850b"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": ""
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"bar\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4608:7445b1987611850b"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": ""
+      }
+    ]
+  },
+  "pax-nil-sparse-data.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 24,
+        "RawAfterNext": "2048:836246683d4b26b1",
+        "PayloadRead": 1000
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1048:de2ca1d3d1c0862b"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 24,
+        "RawAfterNext": "2048:836246683d4b26b1"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:db0688be9183b93a"
+      }
+    ]
+  },
+  "pax-nil-sparse-hole.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:dff8f47dd15d1df2",
+        "PayloadRead": 1000
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"sparse.db\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:dff8f47dd15d1df2"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "pax-nul-path.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "723:44eb34977dd8c4df",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "723:44eb34977dd8c4df",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "pax-nul-xattrs.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "543:da55ff5126478f14",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "543:da55ff5126478f14",
+        "Err": "archive/tar: invalid tar header"
+      }
+    ]
+  },
+  "pax-path-hdr.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:2f434250f98a8aad"
+      }
+    ],
+    "Skip": [
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:2f434250f98a8aad"
+      }
+    ]
+  },
+  "pax-pos-size-file.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 25,
+        "RawAfterNext": "1536:d37d5d27c025309e",
+        "PayloadRead": 999
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "25:61126de1b795b976"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 25,
+        "RawAfterNext": "1536:d37d5d27c025309e"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:d2618a4ba7f9390b"
+      }
+    ]
+  },
+  "pax-records.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:26330dd15ebf1139"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:26330dd15ebf1139"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "pax-sparse-big.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"pax-sparse\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:7c1eb77a926621ed",
+        "PayloadRead": 1048576
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4096:a1936699faa0995f"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"pax-sparse\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:7c1eb77a926621ed"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "4096:a1936699faa0995f"
+      }
+    ]
+  },
+  "pax.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"a/123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 505,
+        "RawAfterNext": "1536:13e15cdbf06ec64f",
+        "PayloadRead": 7
+      },
+      {
+        "Name": "\"a/b\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2041:2583351be3d00692"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"a/123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 505,
+        "RawAfterNext": "1536:13e15cdbf06ec64f"
+      },
+      {
+        "Name": "\"a/b\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "2048:bfff7f3d3ac4865c"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "sparse-formats.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"sparse-gnu\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "3072:2f4e62a89829a502",
+        "PayloadRead": 200
+      },
+      {
+        "Name": "\"sparse-posix-0.0\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "6561:dafd9741b7ccfb6b",
+        "PayloadRead": 200
+      },
+      {
+        "Name": "\"sparse-posix-0.1\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "2465:b0fbe5e1deffbc56",
+        "PayloadRead": 200
+      },
+      {
+        "Name": "\"sparse-posix-1.0\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "2977:3aab94848d934416",
+        "PayloadRead": 200
+      },
+      {
+        "Name": "\"end\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 508,
+        "RawAfterNext": "929:6d70d7589f9ff285",
+        "PayloadRead": 4
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1532:87fe673f134473ec"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"sparse-gnu\"",
+        "Typeflag": "S",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "3072:2f4e62a89829a502"
+      },
+      {
+        "Name": "\"sparse-posix-0.0\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "6656:94fc3bb3bbd1da0a"
+      },
+      {
+        "Name": "\"sparse-posix-0.1\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "2560:f5b8183a11291501"
+      },
+      {
+        "Name": "\"sparse-posix-1.0\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 417,
+        "RawAfterNext": "3072:49835f5735f198d6"
+      },
+      {
+        "Name": "\"end\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 508,
+        "RawAfterNext": "1024:83e2ce796a92cff7"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:e2e2beb468b48c1d"
+      }
+    ]
+  },
+  "star.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:c2badf1b08857127",
+        "PayloadRead": 5
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1019:c2702e3f7dfc8468",
+        "PayloadRead": 11
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1525:1256606d1601adf8"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:c2badf1b08857127"
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1024:f66ff56cfff99a25"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:47fc6e6636d17be6"
+      }
+    ]
+  },
+  "trailing-slash.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:1ebd21782d45248d"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/123456789/\"",
+        "Typeflag": "5",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:1ebd21782d45248d"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "ustar-file-devs.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:2a00ff908dbf2c07"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"file\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:2a00ff908dbf2c07"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "ustar-file-reg.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 340,
+        "RawAfterNext": "512:273267e475dc6983",
+        "PayloadRead": 684
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "340:480c52f030d9e55c"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"foo\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 340,
+        "RawAfterNext": "512:273267e475dc6983"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:d2618a4ba7f9390b"
+      }
+    ]
+  },
+  "ustar.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/file.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 506,
+        "RawAfterNext": "512:3d3d6a5085e11479",
+        "PayloadRead": 6
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1530:0dbe3edd6d65c168"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/file.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 506,
+        "RawAfterNext": "512:3d3d6a5085e11479"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:63ccc2aeb16cfa75"
+      }
+    ]
+  },
+  "v7.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:1137403f0c03a461",
+        "PayloadRead": 5
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1019:ae60a12ce515d848",
+        "PayloadRead": 11
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1525:1597861234e7b398"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:1137403f0c03a461"
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1024:08944143b13b008e"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:00aea6ab56b77003"
+      }
+    ]
+  },
+  "writer-big-long.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/16gig.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:36edba10087c389f",
+        "Err": "unexpected EOF"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/longname/16gig.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:36edba10087c389f"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "",
+        "Err": "unexpected EOF"
+      }
+    ]
+  },
+  "writer-big.tar": {
+    "Reproduces": false,
+    "Read": [
+      {
+        "Name": "\"tmp/16gig.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:5a0bee74a7bd0caa",
+        "Err": "unexpected EOF"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"tmp/16gig.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "512:5a0bee74a7bd0caa"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "",
+        "Err": "unexpected EOF"
+      }
+    ]
+  },
+  "writer.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:30542fbc79499ed2",
+        "PayloadRead": 5
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1019:6686427fe5007792",
+        "PayloadRead": 11
+      },
+      {
+        "Name": "\"link.txt\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1013:51a23e86f53a78cb"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "512:30542fbc79499ed2"
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "1024:a9f7e0263a11f929"
+      },
+      {
+        "Name": "\"link.txt\"",
+        "Typeflag": "2",
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:a03b851d09644bb2"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1024:5f70bf18a0860070"
+      }
+    ]
+  },
+  "xattrs.tar": {
+    "Reproduces": true,
+    "Read": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "1536:67cd132a8a6b375a",
+        "PayloadRead": 5
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "2043:204d6d110a10ffc0",
+        "PayloadRead": 11
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1525:1256606d1601adf8"
+      }
+    ],
+    "Skip": [
+      {
+        "Name": "\"small.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 507,
+        "RawAfterNext": "1536:67cd132a8a6b375a"
+      },
+      {
+        "Name": "\"small2.txt\"",
+        "Typeflag": "0",
+        "ExpectedPadding": 501,
+        "RawAfterNext": "2048:f89380d0290733db"
+      },
+      {
+        "ExpectedPadding": 0,
+        "RawAfterNext": "1536:47fc6e6636d17be6"
+      }
+    ]
+  }
+}

@@ -119,3 +119,40 @@ func TestIterateHeaders(t *testing.T) {
 		assert.Equal(t, expected.Format, actual.Format)
 	}
 }
+
+// TestInsecurePath checks that names archive/tar flags as insecure, with
+// GODEBUG=tarinsecurepath=0, are recorded and reassembled like any other.
+func TestInsecurePath(t *testing.T) {
+	t.Setenv("GODEBUG", "tarinsecurepath=0")
+
+	names := []string{"../evil", "/abs", "good"}
+	var tarball bytes.Buffer
+	w := tar.NewWriter(&tarball)
+	for _, name := range names {
+		require.NoError(t, w.WriteHeader(&tar.Header{Name: name, Mode: 0o644, Size: 3, Typeflag: tar.TypeReg}))
+		_, err := w.Write([]byte("abc"))
+		require.NoError(t, err)
+	}
+	require.NoError(t, w.Close())
+	orig := tarball.Bytes()
+
+	var tarSplit bytes.Buffer
+	fgp := storage.NewBufferFileGetPutter()
+	tsReader, done, err := NewInputTarStreamWithDone(bytes.NewReader(orig), storage.NewJSONPacker(&tarSplit), fgp)
+	require.NoError(t, err)
+	_, err = io.Copy(io.Discard, tsReader)
+	require.NoError(t, err)
+	require.NoError(t, <-done)
+
+	var rebuilt bytes.Buffer
+	require.NoError(t, WriteOutputTarStream(fgp, storage.NewJSONUnpacker(bytes.NewReader(tarSplit.Bytes())), &rebuilt))
+	assert.Equal(t, orig, rebuilt.Bytes())
+
+	var got []string
+	err = IterateHeaders(storage.NewJSONUnpacker(bytes.NewReader(tarSplit.Bytes())), func(hdr *tar.Header) error {
+		got = append(got, hdr.Name)
+		return nil
+	})
+	require.NoError(t, err)
+	assert.Equal(t, names, got)
+}
